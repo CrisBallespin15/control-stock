@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="contenedor">
+
+    <header>
+      <div>
+        <h1>Control de stock</h1>
+        <p class="gris">Inventario del negocio</p>
+      </div>
+      <div class="acciones">
+        <button id="btn-csv" class="btn-sec">Exportar CSV</button>
+        <button id="btn-nuevo" class="btn">+ Nuevo producto</button>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat">
+        <span>Productos</span>
+        <strong id="stat-productos">0</strong>
+      </div>
+      <div class="stat">
+        <span>Unidades</span>
+        <strong id="stat-unidades">0</strong>
+      </div>
+      <div class="stat">
+        <span>Valor del inventario</span>
+        <strong id="stat-valor">$ 0</strong>
+      </div>
+      <div class="stat alerta">
+        <span>Bajo el mínimo</span>
+        <strong id="stat-bajos">0</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="filtros">
+        <input type="search" id="buscar" placeholder="Buscar por nombre o código...">
+        <select id="filtro-categoria">
+          <option value="">Todas las categorías</option>
+        </select>
+        <label class="check">
+          <input type="checkbox" id="solo-bajos">
+          Solo bajo stock
+        </label>
+      </div>
+
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th class="num">Stock</th>
+              <th class="num">Mín.</th>
+              <th class="num">Precio</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tabla"></tbody>
+        </table>
+      </div>
+      <p id="sin-resultados" class="gris vacio">No hay productos que coincidan.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Últimos movimientos</h2>
+      <ul id="historial" class="historial"></ul>
+    </section>
+
+  </div>
+
+  <!-- modal producto -->
+  <dialog id="modal-producto">
+    <form id="form-producto" method="dialog">
+      <h2 id="titulo-modal">Nuevo producto</h2>
+
+      <div class="grid-2">
+        <div>
+          <label for="p-codigo">Código</label>
+          <input type="text" id="p-codigo" required maxlength="12">
+        </div>
+        <div>
+          <label for="p-categoria">Categoría</label>
+          <input type="text" id="p-categoria" list="lista-categorias" required>
+          <datalist id="lista-categorias"></datalist>
+        </div>
+      </div>
+
+      <label for="p-nombre">Nombre</label>
+      <input type="text" id="p-nombre" required maxlength="50">
+
+      <div class="grid-3">
+        <div>
+          <label for="p-stock">Stock</label>
+          <input type="number" id="p-stock" min="0" required>
+        </div>
+        <div>
+          <label for="p-minimo">Mínimo</label>
+          <input type="number" id="p-minimo" min="0" required>
+        </div>
+        <div>
+          <label for="p-precio">Precio</label>
+          <input type="number" id="p-precio" min="0" step="any" required>
+        </div>
+      </div>
+
+      <p id="error-producto" class="error"></p>
+
+      <div class="botones-modal">
+        <button type="button" class="btn-sec" data-cerrar>Cancelar</button>
+        <button type="submit" class="btn">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- modal entrada / salida -->
+  <dialog id="modal-mov">
+    <form id="form-mov" method="dialog">
+      <h2 id="titulo-mov">Entrada</h2>
+      <p id="producto-mov" class="gris"></p>
+
+      <label for="m-cantidad">Cantidad</label>
+      <input type="number" id="m-cantidad" min="1" required>
+
+      <label for="m-nota">Nota (opcional)</label>
+      <input type="text" id="m-nota" placeholder="Ej: pedido proveedor, venta..." maxlength="40">
+
+      <p id="error-mov" class="error"></p>
+
+      <div class="botones-modal">
+        <button type="button" class="btn-sec" data-cerrar>Cancelar</button>
+        <button type="submit" class="btn">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
