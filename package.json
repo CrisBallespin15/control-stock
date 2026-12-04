@@ -1,0 +1,20 @@
+{
+  "name": "control-stock",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Control de stock para negocios chicos. Demo de Crisani Software.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.3",
+    "vite": "^5.4.11"
+  }
+}
